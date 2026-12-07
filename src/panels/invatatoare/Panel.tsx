@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import {
   clearResults,
+  resetCity,
   updateSettings,
+  useCity,
   useResults,
   useSettings,
   type Difficulty,
@@ -223,10 +225,40 @@ function ResultsSection({ games }: { games: readonly GameModule[] }) {
   )
 }
 
+function CitySection({ games }: { games: readonly GameModule[] }) {
+  const { disabledGames } = useSettings()
+  const visible = games.filter((game) => !disabledGames.includes(game.id))
+  const city = useCity(visible)
+
+  return (
+    <section className={styles.card}>
+      <h2>Orașul săptămânii</h2>
+      <p>
+        Clădiri ridicate: <strong>{city.built}</strong> din {city.total}
+        {city.bonusClaimed ? ' (inclusiv bonusul)' : ''}.
+      </p>
+      <p className={styles.help}>
+        Orașul pornește de la zero în fiecare luni. Îl puteți reseta și acum, de exemplu pentru o
+        altă grupă de copii.
+      </p>
+      <button
+        type="button"
+        className={styles.danger}
+        onClick={() => {
+          if (window.confirm('Porniți orașul de la zero? Rezultatele rămân salvate.')) resetCity()
+        }}
+      >
+        Resetează orașul
+      </button>
+    </section>
+  )
+}
+
 export function TeacherPanel({ games }: PanelProps) {
   return (
     <div className={styles.grid}>
       <SettingsSection games={games} />
+      <CitySection games={games} />
       <ResultsSection games={games} />
     </div>
   )

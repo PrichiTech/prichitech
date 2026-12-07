@@ -22,7 +22,7 @@ export function PanelHost({ panel }: { panel: PanelModule }) {
   return (
     <div className={`panel-host panel-host--${panel.audience}`}>
       <header className="host-bar">
-        <IconButton icon="⬅️" label="Înapoi" onClick={close} />
+        <IconButton icon="back" label="Înapoi" onClick={close} />
         <h1 className="panel-title">
           <span aria-hidden>{panel.icon}</span> {panel.title}
         </h1>
@@ -50,7 +50,7 @@ export function TeacherHub({ panels }: { panels: PanelModule[] }) {
   return (
     <div className="panel-host panel-host--invatatoare">
       <header className="host-bar">
-        <IconButton icon="⬅️" label="Înapoi" onClick={close} />
+        <IconButton icon="back" label="Înapoi" onClick={close} />
         <h1 className="panel-title">Zona învățătoarei</h1>
         <span className="host-spacer" />
       </header>
