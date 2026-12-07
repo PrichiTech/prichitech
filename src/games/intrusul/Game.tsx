@@ -9,7 +9,7 @@ import {
   type GameProps,
   type Stars,
 } from '@/core'
-import { ProgressDots, TapHint } from '@/ui'
+import { CheckButton, ProgressDots, TapHint } from '@/ui'
 import styles from './Game.module.css'
 
 /** Perechi de imagini care seamănă. La „greu”, intrusul e chiar perechea imaginii principale. */
@@ -56,6 +56,8 @@ export function OddOneOut({ difficulty, onFinish }: GameProps) {
   const [roundNumber, setRoundNumber] = useState(0)
   const [round, setRound] = useState(() => makeRound(difficulty))
   const [mistakes, setMistakes] = useState(0)
+  /** Imaginea aleasă de copil, înainte să apese „Verifică”. */
+  const [selected, setSelected] = useState<number | null>(null)
   const [wrongIndex, setWrongIndex] = useState<number | null>(null)
   const [solved, setSolved] = useState(false)
   const [showHint, setShowHint] = useState(false)
@@ -70,17 +72,25 @@ export function OddOneOut({ difficulty, onFinish }: GameProps) {
     }
   }, [roundNumber])
 
-  function choose(index: number) {
+  function select(index: number) {
     if (solved) return
-    if (index !== round.oddIndex) {
+    playSound('tap')
+    setSelected(index)
+  }
+
+  function check() {
+    if (solved || selected === null) return
+    if (selected !== round.oddIndex) {
       playSound('oops')
       setMistakes((n) => n + 1)
-      setWrongIndex(index)
+      setWrongIndex(selected)
+      setSelected(null)
       later(() => setWrongIndex(null), 500)
       return
     }
 
     playSound('success')
+    setSelected(null)
     setSolved(true)
     later(() => {
       const next = roundNumber + 1
@@ -101,10 +111,12 @@ export function OddOneOut({ difficulty, onFinish }: GameProps) {
         {round.items.map((item, index) => {
           const isOdd = index === round.oddIndex
           const className = [
+            'ui-card',
             styles.item,
+            index === selected ? 'ui-card--selected' : '',
             index === wrongIndex ? 'ui-shake' : '',
-            solved && isOdd ? `${styles.correct} ui-pop` : '',
-            solved && !isOdd ? styles.faded : '',
+            solved && isOdd ? 'ui-card--correct ui-pop' : '',
+            solved && !isOdd ? 'ui-card--faded' : '',
           ].join(' ')
           const button = (
             <button
@@ -112,7 +124,8 @@ export function OddOneOut({ difficulty, onFinish }: GameProps) {
               type="button"
               className={className}
               aria-label={item}
-              onClick={() => choose(index)}
+              aria-pressed={index === selected}
+              onClick={() => select(index)}
             >
               {item}
             </button>
@@ -126,6 +139,7 @@ export function OddOneOut({ difficulty, onFinish }: GameProps) {
           )
         })}
       </div>
+      <CheckButton ready={selected !== null && !solved} onCheck={check} />
     </div>
   )
 }
