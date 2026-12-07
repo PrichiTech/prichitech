@@ -1,8 +1,20 @@
+import { artUrl } from './art'
 /**
  * Decorul aplicației: cer, soare, nori, dealuri și iarbă.
  * Stă în spatele ecranelor; în jocuri e mai estompat, ca să nu distragă atenția.
  */
 export function Scene({ calm = false }: { calm?: boolean }) {
+  const url = artUrl('fundal')
+  if (url) {
+    return (
+      <img
+        src={url}
+        className={`ui-scene ui-scene--img${calm ? ' ui-scene--calm' : ''}`}
+        alt=""
+        draggable={false}
+      />
+    )
+  }
   return (
     <svg
       className={`ui-scene${calm ? ' ui-scene--calm' : ''}`}

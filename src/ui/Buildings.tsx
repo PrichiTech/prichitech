@@ -1,3 +1,4 @@
+import { artUrl } from './art'
 import type { ReactElement } from 'react'
 
 /*
@@ -251,34 +252,61 @@ const Carousel = (
   </>
 )
 
+export interface Building {
+  /** Numele fișierului pictat din `src/ui/art/` care, dacă există, înlocuiește desenul SVG. */
+  file: string
+  art: ReactElement
+}
+
 /** Clădirile pentru jocuri, în ordinea în care sunt puse pe hartă. */
-export const GAME_BUILDINGS: readonly ReactElement[] = [
-  School,
-  IceCream,
-  Library,
-  Bakery,
-  FireStation,
-  ToyShop,
-  FlowerShop,
-  House,
+export const GAME_BUILDINGS: readonly Building[] = [
+  { file: 'cladire-1-scoala', art: School },
+  { file: 'cladire-2-cofetarie', art: IceCream },
+  { file: 'cladire-3-biblioteca', art: Library },
+  { file: 'cladire-4-brutarie', art: Bakery },
+  { file: 'cladire-5-pompieri', art: FireStation },
+  { file: 'cladire-6-jucarii', art: ToyShop },
+  { file: 'cladire-7-florarie', art: FlowerShop },
+  { file: 'cladire-8-casa', art: House },
 ]
 
 /** Clădirile bonus, câte una pe săptămână, când copilul termină toate jocurile. */
-export const BONUS_BUILDINGS: readonly { name: string; art: ReactElement }[] = [
-  { name: 'Loc de joacă', art: Playground },
-  { name: 'Carusel', art: Carousel },
+export const BONUS_BUILDINGS: readonly (Building & { name: string })[] = [
+  { name: 'Loc de joacă', file: 'bonus-loc-de-joaca', art: Playground },
+  { name: 'Carusel', file: 'bonus-carusel', art: Carousel },
 ]
 
-export function BuildingArt({ art, className }: { art: ReactElement; className?: string }) {
+/** O imagine pictată din `src/ui/art/`, dacă există; altfel desenul SVG primit. */
+function Painted({
+  file,
+  className,
+  children,
+}: {
+  file: string
+  className?: string
+  children: ReactElement
+}) {
+  const url = artUrl(file)
+  if (url) return <img src={url} className={className} alt="" draggable={false} />
   return (
     <svg viewBox="0 0 220 170" className={className} aria-hidden>
-      {art}
+      {children}
     </svg>
+  )
+}
+
+export function BuildingArt({ building, className }: { building: Building; className?: string }) {
+  return (
+    <Painted file={building.file} className={className}>
+      {building.art}
+    </Painted>
   )
 }
 
 /** Șantierul: apare în locul clădirii până când copilul termină jocul în săptămâna curentă. */
 export function ConstructionSite({ className }: { className?: string }) {
+  const url = artUrl('santier')
+  if (url) return <img src={url} className={className} alt="" draggable={false} />
   return (
     <svg viewBox="0 0 220 170" className={className} aria-hidden>
       <g fill="none" stroke="#c98b4a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
@@ -319,6 +347,8 @@ export function ConstructionSite({ className }: { className?: string }) {
 
 /** Cufărul cu bonus. */
 export function TreasureChest({ className, open = false }: { className?: string; open?: boolean }) {
+  const url = artUrl('cufar')
+  if (url) return <img src={url} className={className} alt="" draggable={false} />
   return (
     <svg viewBox="0 0 220 170" className={className} aria-hidden>
       <rect x="54" y="82" width="112" height="70" rx="8" fill="#9b5de5" {...S} />

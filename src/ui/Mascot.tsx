@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { artUrl } from './art'
 
 export type MascotMood = 'happy' | 'cheer' | 'think' | 'oops'
 
@@ -106,6 +107,18 @@ const ARMS: Record<MascotMood, ReactElement> = {
 
 /** Castorul constructor, mascota aplicației. Arată copilului ce se întâmplă fără cuvinte. */
 export function Mascot({ mood = 'happy', size = 120, className }: Props) {
+  const url = artUrl(`castor-${mood}`)
+  if (url) {
+    return (
+      <img
+        src={url}
+        width={size}
+        className={className}
+        alt="Castorul constructor"
+        draggable={false}
+      />
+    )
+  }
   return (
     <svg
       viewBox="0 0 160 175"

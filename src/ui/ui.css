@@ -294,3 +294,8 @@
     animation: none;
   }
 }
+
+.ui-scene--img {
+  object-fit: cover;
+  object-position: center top;
+}

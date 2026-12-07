@@ -10,6 +10,7 @@ export {
   ConstructionSite,
   GAME_BUILDINGS,
   TreasureChest,
+  type Building,
 } from './Buildings'
 export { CheckButton } from './CheckButton'
 export { Confetti } from './Confetti'
