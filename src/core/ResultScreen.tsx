@@ -1,11 +1,10 @@
-import type { ReactElement } from 'react'
-import { BuildingArt, Confetti, IconButton, Mascot, StarsView } from '@/ui'
+import { BuildingArt, Confetti, IconButton, Mascot, StarsView, type Building } from '@/ui'
 import type { Stars } from './types'
 
 interface Props {
   stars: Stars
   /** Clădirea ridicată în oraș, dacă jocul a fost terminat prima dată săptămâna asta. */
-  building: ReactElement | null
+  building: Building | null
   onAgain: () => void
   onHome: () => void
   onNext: (() => void) | null
@@ -21,7 +20,7 @@ export function ResultScreen({ stars, building, onAgain, onHome, onNext }: Props
         <StarsView count={stars} />
         {building && (
           <div className="result-building">
-            <BuildingArt art={building} className="result-building-art ui-float" />
+            <BuildingArt building={building} className="result-building-art ui-float" />
             <span>Ai construit o clădire!</span>
           </div>
         )}

@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type ReactElement } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {
   BONUS_BUILDINGS,
+  type Building,
   BuildingArt,
   ConstructionSite,
   Confetti,
@@ -51,12 +52,10 @@ function roadPath([x, y]: readonly [number, number]) {
 }
 
 function RewardDialog({
-  name,
-  art,
+  bonus,
   onPlace,
 }: {
-  name: string
-  art: ReactElement
+  bonus: Building & { name: string }
   onPlace: () => void
 }) {
   return (
@@ -66,8 +65,8 @@ function RewardDialog({
       <div className="reward-card ui-pop">
         <p className="reward-title">Bravo!</p>
         <p className="reward-text">Ai câștigat o clădire nouă!</p>
-        <BuildingArt art={art} className="reward-art ui-float" />
-        <p className="reward-name">{name}</p>
+        <BuildingArt building={bonus} className="reward-art ui-float" />
+        <p className="reward-name">{bonus.name}</p>
         <button type="button" className="big-yellow-btn" onClick={onPlace}>
           Pune în oraș <span aria-hidden>›</span>
         </button>
@@ -188,7 +187,10 @@ export function HomeScreen() {
             >
               <span className="plot-pad" />
               {built ? (
-                <BuildingArt art={GAME_BUILDINGS[i % GAME_BUILDINGS.length]} className="plot-art" />
+                <BuildingArt
+                  building={GAME_BUILDINGS[i % GAME_BUILDINGS.length]}
+                  className="plot-art"
+                />
               ) : (
                 <>
                   <ConstructionSite className="plot-art" />
@@ -229,7 +231,7 @@ export function HomeScreen() {
           >
             <span className="plot-pad" />
             {city.bonusClaimed ? (
-              <BuildingArt art={bonus.art} className="plot-art" />
+              <BuildingArt building={bonus} className="plot-art" />
             ) : (
               <TreasureChest className="plot-art" />
             )}
@@ -282,8 +284,7 @@ export function HomeScreen() {
 
       {rewardOpen && (
         <RewardDialog
-          name={bonus.name}
-          art={bonus.art}
+          bonus={bonus}
           onPlace={() => {
             playSound('success')
             claimBonus()
