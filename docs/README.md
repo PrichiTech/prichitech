@@ -17,8 +17,11 @@ Documente tehnice:
 
 ## Decizii de design înregistrate
 
-| Data       | Decizie                                                     | Alternative                              | De ce                                                      |
-| ---------- | ----------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------- |
-| 3 nov 2026 | PWA (aplicație web instalabilă)                             | aplicație nativă Android, Flutter, Unity | merge pe orice tabletă, fără instalări grele pentru echipă |
-| 3 nov 2026 | Instrucțiuni vizuale + sunet opțional, setat de învățătoare | doar audio; doar vizual                  | 20+ tablete în aceeași clasă ar face zgomot                |
-| 3 nov 2026 | Fără conturi, date doar pe tabletă                          | server cu conturi                        | nu colectăm date despre minori                             |
+| Data       | Decizie                                                     | Alternative                                             | De ce                                                                                                                 |
+| ---------- | ----------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 3 nov 2026 | PWA (aplicație web instalabilă)                             | aplicație nativă Android, Flutter, Unity                | merge pe orice tabletă, fără instalări grele pentru echipă                                                            |
+| 3 nov 2026 | Instrucțiuni vizuale + sunet opțional, setat de învățătoare | doar audio; doar vizual                                 | 20+ tablete în aceeași clasă ar face zgomot                                                                           |
+| 3 nov 2026 | Fără conturi, date doar pe tabletă                          | server cu conturi                                       | nu colectăm date despre minori                                                                                        |
+| 7 dec 2026 | Tema „Orașul în construcție”, cu castor constructor         | grilă de jocuri; neo-brutalism; cartoonish fără poveste | cerința doamnei profesoare (schițe în [`client/design-orasul/`](client/design-orasul/)); copiii văd cum crește orașul |
+| 7 dec 2026 | Butonul „Verifică” la jocurile cu răspuns                   | răspuns imediat la atingere                             | cerința doamnei profesoare: o atingere din greșeală nu contează ca greșeală                                           |
+| 7 dec 2026 | Orașul se resetează în fiecare luni                         | crește la nesfârșit; resetare zilnică                   | cerința doamnei profesoare; învățătoarea îl poate reseta și manual                                                    |
