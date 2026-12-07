@@ -2,10 +2,10 @@
 
 Se aplică fiecărui joc. Sunt verificate la review, pe checklist-ul din pull request.
 
-## 1. Fără text pentru copii
+## 1. Textul are mereu și imagine sau voce
 
 Copiii din pregătitoare nu citesc. Orice informație pentru copil se transmite prin **imagine, culoare, animație sau sunet**.
-Textul (titlul jocului, etichetele) e doar pentru învățătoare și e mic.
+Textele cerute de învățătoare (instrucțiunea, „Verifică”, „Continuă”, numele clădirilor) apar mereu lângă o pictogramă, iar instrucțiunea are butonul 🔊 care o citește.
 
 ## 2. Merge și fără sunet
 
@@ -31,15 +31,24 @@ Textul (titlul jocului, etichetele) e doar pentru învățătoare și e mic.
 - la final primește mereu cel puțin o stea;
 - după câteva secunde fără nicio atingere, apare un ajutor (mânuța pe răspuns).
 
-## 5. Feedback imediat
+## 5. Feedback imediat, răspuns confirmat cu „Verifică”
 
 Orice atingere produce ceva vizibil în mai puțin de 0,1 s: o animație, o schimbare de culoare, un sunet.
+
+În jocurile în care copilul alege un răspuns, atingerea doar **selectează** (cardul se mărește și primește margine galbenă), iar butonul mare **Verifică** confirmă. Așa o atingere din greșeală nu contează ca greșeală (decizia doamnei profesoare, decembrie 2026). Nu se aplică jocurilor în care fiecare atingere e o mutare (Perechi, Repetă după mine).
 
 ## 6. Scurt și previzibil
 
 - 4–8 runde, 2–4 minute;
-- progresul se vede (`ProgressDots`);
-- 🏠 este mereu în colțul stânga-sus, 🔊 în dreapta-sus.
+- progresul rundelor se vede (`ProgressDots`), iar progresul săptămânii în bara de sus;
+- săgeata ⬅ (înapoi la oraș) e mereu în colțul stânga-sus, rotița ⚙️ (setări, cu PIN) în dreapta-sus.
+
+## 6b. Orașul în construcție
+
+- ecranul de start e un oraș: fiecare joc e un șantier care devine clădire după ce copilul îl termină;
+- butonul **Continuă** duce la următorul joc neterminat;
+- după toate jocurile se deschide cufărul cu o clădire bonus;
+- orașul pornește de la zero în fiecare luni; învățătoarea îl poate reseta din setări.
 
 ## 7. Conținut potrivit vârstei
 

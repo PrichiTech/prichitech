@@ -1,16 +1,23 @@
+/* Tema „Orașul în construcție”, aleasă de doamna profesoară. */
 :root {
-  --bg: #fff8e7;
-  --card: #ffffff;
-  --ink: #2b2d42;
-  --muted: #6c6f80;
-  --yellow: #ffb703;
-  --blue: #219ebc;
-  --green: #52b788;
+  --bg: #fff8ea;
+  --card: #fffdf7;
+  --ink: #2b2f63;
+  --muted: #6a6d8c;
+  --yellow: #ffc93c;
+  --yellow-dark: #e9a90f;
+  --blue: #3d7bd8;
+  --blue-dark: #2a5fb0;
+  --green: #4caf50;
   --red: #ef6f6c;
   --purple: #9b5de5;
   --pink: #f15bb5;
+  --grass: #7cc356;
   --radius: 28px;
-  --shadow: 0 6px 0 rgba(43, 45, 66, 0.18);
+  --shadow: 0 6px 0 rgba(43, 47, 99, 0.16);
+  --shadow-soft: 0 8px 24px rgba(43, 47, 99, 0.16);
+  /* Fredoka: titluri și butoane, rotunjite și prietenoase. */
+  --font-display: 'Fredoka', 'Andika', system-ui, sans-serif;
   /* Andika: font gândit pentru copiii care învață să citească (litere „de tipar”). */
   font-family: 'Andika', system-ui, sans-serif;
   color: var(--ink);
